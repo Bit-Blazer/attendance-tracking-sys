@@ -17,6 +17,11 @@ SessionLocal = sessionmaker(
 class Base(DeclarativeBase):
     pass
 
+# import models to ensure they are registered with SQLAlchemy
+from  .models.student import AttendanceRecord, Student
+from  .models.teacher import Teacher
+
+Base.metadata.create_all(bind=engine)
 
 def get_db():
     db = SessionLocal()
